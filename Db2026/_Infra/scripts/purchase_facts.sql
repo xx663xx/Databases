@@ -1,6 +1,12 @@
 DO $$
 BEGIN
     BEGIN
+        DROP TABLE IF EXISTS public.fact_purchases;
+        DROP SEQUENCE IF EXISTS public.fact_purchases_seq;
+    END;
+    COMMIT;
+
+    BEGIN
         CREATE SEQUENCE IF NOT EXISTS public.fact_purchases_seq;
         CREATE TABLE IF NOT EXISTS public.fact_purchases (
             id bigint PRIMARY KEY DEFAULT nextval('public.fact_purchases_seq'),
